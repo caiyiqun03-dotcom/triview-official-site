@@ -1,0 +1,582 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="瞬维3D是一款通过多视角照片生成3D模型的移动应用，提供拍摄上传、模型生成、历史记录和模型导出服务。" />
+    <title>瞬维3D - 官方网站</title>
+    <style>
+:root {
+  color: #172126;
+  background: #f4f7f6;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 16px clamp(18px, 5vw, 72px);
+  border-bottom: 1px solid rgba(23, 33, 38, 0.08);
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(18px);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 19px;
+  font-weight: 900;
+}
+
+.brand img {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  color: #53656f;
+  font-size: 14px;
+  font-weight: 780;
+}
+
+main {
+  overflow: hidden;
+}
+
+.hero {
+  min-height: 620px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 380px;
+  align-items: center;
+  gap: 56px;
+  padding: 64px clamp(18px, 7vw, 110px) 72px;
+  background:
+    linear-gradient(135deg, rgba(0, 166, 118, 0.16), transparent 38%),
+    linear-gradient(315deg, rgba(232, 93, 63, 0.12), transparent 34%),
+    #eef3f2;
+}
+
+.hero-copy {
+  max-width: 660px;
+}
+
+.eyebrow {
+  margin: 0 0 10px;
+  color: #1e6e57;
+  font-size: 13px;
+  font-weight: 900;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+h1 {
+  font-size: clamp(44px, 8vw, 92px);
+  line-height: 0.96;
+  letter-spacing: 0;
+}
+
+.lead {
+  max-width: 560px;
+  margin-top: 22px;
+  color: #43525a;
+  font-size: 20px;
+  line-height: 1.65;
+  font-weight: 650;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 34px;
+}
+
+.primary-link,
+.secondary-link {
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 20px;
+  border-radius: 8px;
+  font-weight: 850;
+}
+
+.primary-link {
+  color: #fff;
+  background: #172126;
+}
+
+.secondary-link {
+  color: #172126;
+  border: 1px solid #cfd8d5;
+  background: #fff;
+}
+
+.phone-preview {
+  display: grid;
+  justify-items: center;
+}
+
+.phone-screen {
+  width: 310px;
+  min-height: 560px;
+  padding: 18px;
+  border: 10px solid #121719;
+  border-radius: 34px;
+  background: #fbfcfa;
+  box-shadow: 0 28px 70px rgba(23, 33, 38, 0.22);
+}
+
+.app-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 2px 18px;
+  color: #60717a;
+  font-size: 13px;
+}
+
+.app-top b {
+  color: #172126;
+}
+
+.viewfinder {
+  height: 260px;
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 8px;
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px) 0 0 / 28px 28px,
+    linear-gradient(90deg, rgba(255, 255, 255, 0.08) 1px, transparent 1px) 0 0 / 28px 28px,
+    #243037;
+}
+
+.corner {
+  width: 42px;
+  height: 42px;
+  position: absolute;
+  border-color: #cfeadf;
+}
+
+.tl {
+  top: 18px;
+  left: 18px;
+  border-top: 3px solid;
+  border-left: 3px solid;
+}
+
+.tr {
+  top: 18px;
+  right: 18px;
+  border-top: 3px solid;
+  border-right: 3px solid;
+}
+
+.bl {
+  bottom: 18px;
+  left: 18px;
+  border-bottom: 3px solid;
+  border-left: 3px solid;
+}
+
+.br {
+  right: 18px;
+  bottom: 18px;
+  border-right: 3px solid;
+  border-bottom: 3px solid;
+}
+
+.object-line {
+  width: 128px;
+  height: 150px;
+  border: 2px dashed rgba(255, 255, 255, 0.72);
+  border-radius: 28px 28px 18px 18px;
+}
+
+.capture-list {
+  display: grid;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.capture-list span {
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+  padding: 0 14px;
+  border: 1px solid #e0e7e5;
+  border-radius: 8px;
+  background: #fff;
+  font-weight: 820;
+}
+
+.section {
+  padding: 72px clamp(18px, 7vw, 110px);
+  background: #fff;
+}
+
+.section.band {
+  background: #f2f6f5;
+}
+
+.section-head {
+  max-width: 720px;
+  margin-bottom: 28px;
+}
+
+h2 {
+  font-size: clamp(28px, 4vw, 44px);
+  line-height: 1.12;
+}
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.feature-grid article,
+.legal article,
+.contact-card {
+  border: 1px solid #e0e7e5;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.feature-grid article {
+  min-height: 160px;
+  padding: 22px;
+}
+
+h3 {
+  font-size: 20px;
+  line-height: 1.25;
+}
+
+.feature-grid p,
+.legal p,
+.contact p,
+.info-list span {
+  color: #53656f;
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+.feature-grid p,
+.legal p {
+  margin-top: 10px;
+}
+
+.info-list {
+  display: grid;
+  gap: 10px;
+  max-width: 900px;
+}
+
+.info-list div {
+  min-height: 58px;
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  align-items: center;
+  gap: 18px;
+  padding: 14px 18px;
+  border: 1px solid #dfe8e4;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.info-list strong {
+  font-size: 15px;
+}
+
+.legal {
+  display: grid;
+  gap: 14px;
+}
+
+.legal .section-head {
+  margin-bottom: 14px;
+}
+
+.legal article {
+  max-width: 980px;
+  padding: 22px;
+}
+
+.contact {
+  background: #172126;
+  color: #fff;
+}
+
+.contact .eyebrow,
+.contact p {
+  color: #cfeadf;
+}
+
+.contact-card {
+  max-width: 520px;
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  margin-top: 14px;
+  padding: 16px 18px;
+  color: #172126;
+}
+
+.contact-card span {
+  color: #60717a;
+  font-weight: 760;
+}
+
+.contact-card a {
+  font-weight: 900;
+}
+
+footer {
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 20px clamp(18px, 7vw, 110px);
+  color: #60717a;
+  background: #f4f7f6;
+  font-size: 14px;
+}
+
+@media (max-width: 860px) {
+  .site-header {
+    position: static;
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  nav {
+    width: 100%;
+    overflow-x: auto;
+    padding-bottom: 4px;
+  }
+
+  .hero {
+    min-height: auto;
+    grid-template-columns: 1fr;
+    padding-top: 44px;
+  }
+
+  .phone-screen {
+    width: min(100%, 310px);
+  }
+
+  .feature-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .info-list div {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .contact-card,
+  footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+</style>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="瞬维3D 首页">
+        <img src="data:image/png;base64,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" alt="瞬维3D 图标" />
+        <span>瞬维3D</span>
+      </a>
+      <nav aria-label="网站导航">
+        <a href="#features">功能介绍</a>
+        <a href="#service">服务信息</a>
+        <a href="#privacy">隐私政策</a>
+        <a href="#contact">联系我们</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">移动应用 · 3D 模型生成工具</p>
+          <h1>瞬维3D</h1>
+          <p class="lead">通过正面、侧面、顶面等多视角照片，辅助用户生成可预览、可管理、可导出的 3D 模型资产。</p>
+          <div class="hero-actions">
+            <a class="primary-link" href="#features">查看应用详情</a>
+            <a class="secondary-link" href="#privacy">查看隐私政策</a>
+          </div>
+        </div>
+        <div class="phone-preview" aria-label="应用界面预览">
+          <div class="phone-screen">
+            <div class="app-top">
+              <span>三视图拍摄</span>
+              <b>瞬维3D</b>
+            </div>
+            <div class="viewfinder">
+              <span class="corner tl"></span>
+              <span class="corner tr"></span>
+              <span class="corner bl"></span>
+              <span class="corner br"></span>
+              <div class="object-line"></div>
+            </div>
+            <div class="capture-list">
+              <span>正面照片</span>
+              <span>侧面照片</span>
+              <span>顶面照片</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="features" class="section">
+        <div class="section-head">
+          <p class="eyebrow">应用详情</p>
+          <h2>主要功能</h2>
+        </div>
+        <div class="feature-grid">
+          <article>
+            <h3>多视角拍摄上传</h3>
+            <p>支持从手机相机拍摄或从相册选择图片，按正面、侧面、顶面等视角整理素材。</p>
+          </article>
+          <article>
+            <h3>AI 3D 生成</h3>
+            <p>将用户上传的物品图片提交至后端生成服务，生成模型结果并提供任务状态反馈。</p>
+          </article>
+          <article>
+            <h3>历史记录管理</h3>
+            <p>用户登录后可查看已提交任务、生成状态、预览图和历史生成结果。</p>
+          </article>
+          <article>
+            <h3>模型文件导出</h3>
+            <p>支持常见 3D 格式导出入口，包括 FBX、OBJ、glTF、GLB、STL 等格式。</p>
+          </article>
+          <article>
+            <h3>账号登录</h3>
+            <p>支持手机号登录，并计划接入微信、QQ 等第三方授权登录能力。</p>
+          </article>
+          <article>
+            <h3>积分与订单</h3>
+            <p>应用内提供积分余额、生成消耗和订单记录展示，便于用户管理使用情况。</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="service" class="section band">
+        <div class="section-head">
+          <p class="eyebrow">服务信息</p>
+          <h2>应用服务说明</h2>
+        </div>
+        <div class="info-list">
+          <div>
+            <strong>应用名称</strong>
+            <span>瞬维3D</span>
+          </div>
+          <div>
+            <strong>应用类型</strong>
+            <span>移动应用 / 3D 模型生成工具</span>
+          </div>
+          <div>
+            <strong>运行平台</strong>
+            <span>Android</span>
+          </div>
+          <div>
+            <strong>核心服务</strong>
+            <span>图片上传、模型生成、结果预览、历史记录、模型文件导出</span>
+          </div>
+          <div>
+            <strong>适用场景</strong>
+            <span>产品样品建模、创意素材制作、3D 内容预览、模型资产整理</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="privacy" class="section legal">
+        <div class="section-head">
+          <p class="eyebrow">协议与隐私</p>
+          <h2>隐私政策与用户协议摘要</h2>
+        </div>
+        <article>
+          <h3>我们收集的信息</h3>
+          <p>为提供账号登录、图片上传、3D 生成、历史记录和文件下载服务，应用可能处理手机号、第三方登录标识、昵称、头像、上传图片、生成任务记录、模型文件地址、设备网络状态和必要的错误日志。</p>
+        </article>
+        <article>
+          <h3>信息使用目的</h3>
+          <p>相关信息仅用于账号识别、任务处理、结果交付、服务安全、故障排查和用户支持，不会用于与应用服务无关的用途。</p>
+        </article>
+        <article>
+          <h3>第三方服务</h3>
+          <p>应用可能接入微信、QQ 等第三方登录服务，以及 3D 生成服务提供方。第三方服务会根据其自身规则处理授权登录或生成任务所需的信息。</p>
+        </article>
+        <article>
+          <h3>用户权利</h3>
+          <p>用户可以在应用内管理账号、查看历史记录、删除本机记录，或通过联系方式提出账号注销、信息更正和数据删除请求。</p>
+        </article>
+        <article>
+          <h3>未成年人保护</h3>
+          <p>未成年人应在监护人同意和指导下使用本服务。我们不会主动面向未成年人收集与 3D 生成无关的信息。</p>
+        </article>
+      </section>
+
+      <section id="contact" class="section contact">
+        <div class="section-head">
+          <p class="eyebrow">联系方式</p>
+          <h2>联系我们</h2>
+        </div>
+        <p>如需咨询应用服务、隐私政策、账号问题或合作事宜，可通过以下方式联系：</p>
+        <div class="contact-card">
+          <span>联系邮箱</span>
+          <a href="mailto:1135549075@qq.com">1135549075@qq.com</a>
+        </div>
+        <div class="contact-card">
+          <span>联系电话</span>
+          <a href="tel:13507000817">13507000817</a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>© 2026 瞬维3D</span>
+      <span>本网站用于展示瞬维3D应用详情与服务信息。</span>
+    </footer>
+  </body>
+</html>
